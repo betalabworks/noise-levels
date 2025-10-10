@@ -1,3 +1,4 @@
+import os
 import sounddevice as sd
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -8,15 +9,6 @@ import math
 SAMPLE_RATE = 44100
 BLOCK_SIZE = 2048
 METER_WIDTH = 30  # bar length in characters
-
-def plot(times, dbs):
-    plt.plot(np.array(times),np.array(dbs))
-    plt.show()
-    
-def save(times, dbs):
-    df = pd.DataFrame({"times":times, "decibels":dbs})
-    df.to_csv(f"data/{time.time()}.csv")
-    print(df)
 
 
 def dbfs(block):
@@ -51,7 +43,9 @@ def main():
             current_time = time.time()
             times.append(current_time)
             print(f"\r{render_meter(level)}", end="", flush=True)
-    df = pd.DataFrame({"times":times, "decibels":levels})
+    df = pd.DataFrame({"time":times, "decibel":levels})
+    if not os.path.exists('data'):
+        os.mkdir('data')
     df.to_csv(f'data/{int(time.time())}.csv')
     plt.plot(df['times'], df['decibels'])
     plt.show()
