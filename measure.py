@@ -47,7 +47,7 @@ def main():
     if not os.path.exists('data'):
         os.mkdir('data')
     df.to_csv(f'data/{int(time.time())}.csv')
-    plt.plot(df['times'], df['decibels'])
+    plt.plot(df['time'], df['decibel'])
     plt.show()
     print("\n\nDone")
 
